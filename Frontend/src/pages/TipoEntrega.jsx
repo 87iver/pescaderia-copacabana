@@ -7,13 +7,13 @@ function TipoEntrega({ seleccionar, volver }) {
 
             <p>Selecciona una opción para continuar.</p>
 
-            <button onClick={() => seleccionar('local')}>
+            <button onClick={() => seleccionar('LOCAL')}>
                 🍽️
                 <h3>Comer en el lugar</h3>
                 <p>Disfruta tu plato en nuestra pensión.</p>
             </button>
 
-            <button onClick={() => seleccionar('recoger')}>
+            <button onClick={() => seleccionar('RECOGER')}>
                 🛍️
                 <h3>Para llevar</h3>
                 <p>Preparamos tu pedido para recoger.</p>

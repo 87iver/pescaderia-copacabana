@@ -1,0 +1,166 @@
+.login-contenedor {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #0B4F6C, #062F42);
+    font-family: Arial, sans-serif;
+}
+
+.login-tarjeta {
+    width: 100%;
+    max-width: 420px;
+    background: #FFF7ED;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.login-tarjeta h1 {
+    color: #0B4F6C;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.login-subtitulo {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.login-grupo {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.login-grupo label {
+    display: block;
+    color: #0B4F6C;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.login-grupo input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #dbe3e8;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-grupo input:focus {
+    border-color: #FF6A00;
+    box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15);
+}
+
+.login-boton {
+    width: 100%;
+    padding: 15px;
+    background: #FF6A00;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-boton:hover {
+    background: #e65f00;
+    transform: translateY(-2px);
+}
+
+.login-boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.login-pie {
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .login-tarjeta {
+        padding: 28px 22px;
+    }
+
+    .login-tarjeta h1 {
+        font-size: 23px;
+    }
+}
+/* CAPTCHA */
+.login-captcha {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.login-captcha label {
+    display: block;
+    color: #0B4F6C;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.login-captcha img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: 75px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid #dbe3e8;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.captcha-recargar {
+    display: block;
+    background: transparent;
+    color: #0B4F6C;
+    border: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+    margin-bottom: 10px;
+}
+
+.captcha-recargar:hover {
+    color: #FF6A00;
+}
+
+.login-captcha input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #dbe3e8;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.login-captcha input:focus {
+    border-color: #FF6A00;
+    box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15);
+}

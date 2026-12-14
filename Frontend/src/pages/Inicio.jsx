@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import TipoEntrega from './TipoEntrega'
 import ProductoCard from '../components/ProductoCard'
 import PersonalizarPedido from '../components/PersonalizarPedido'
@@ -11,6 +11,9 @@ import PagoQR from './PagoQR'
 
 function Inicio({ carrito, setCarrito, mostrarCarrito, abrirCarrito }) {
     const [productoSeleccionado, setProductoSeleccionado] = useState(null)
+    const [productos, setProductos] = useState([])
+    const [cargandoProductos, setCargandoProductos] = useState(true)
+    const [errorProductos, setErrorProductos] = useState('')
     const [mostrarTipoEntrega, setMostrarTipoEntrega] = useState(false)
     const [tipoEntrega, setTipoEntrega] = useState('')
     const [mostrarPago, setMostrarPago] = useState(false)
@@ -27,6 +30,7 @@ function Inicio({ carrito, setCarrito, mostrarCarrito, abrirCarrito }) {
             <PagoQR
                 total={totalCarrito}
                 carrito={carrito}
+                tipoEntrega={tipoEntrega}
                 volver={() => setMostrarPago(false)}
             />
         )
@@ -43,6 +47,27 @@ function Inicio({ carrito, setCarrito, mostrarCarrito, abrirCarrito }) {
             />
         )
     }
+    useEffect(() => {
+    const cargarProductos = async () => {
+        try {
+            const respuesta = await fetch('http://localhost:3001/productos')
+
+            if (!respuesta.ok) {
+                throw new Error('No se pudieron cargar los platos')
+            }
+
+            const datos = await respuesta.json()
+            setProductos(datos)
+
+        } catch (error) {
+            setErrorProductos(error.message)
+        } finally {
+            setCargandoProductos(false)
+        }
+    }
+
+    cargarProductos()
+}, [])
     return (
         <main>
             {carrito.length > 0 && !productoSeleccionado && (
@@ -63,42 +88,7 @@ function Inicio({ carrito, setCarrito, mostrarCarrito, abrirCarrito }) {
                     </strong>
                 </button>
             )}
-
-
-            <section className="hero">
-                <div className="hero-text">
-                    <p className="etiqueta">
-                        SABOR DEL LAGO TITICACA
-                    </p>
-                    <h1>
-                        Bienvenido a
-                        <br />
-                        <span>Copacabana</span>
-                    </h1>
-                    <p className="descripcion">
-                        Disfruta pescado fresco, preparado al momento
-                        y con el auténtico sabor de nuestra tierra.
-                    </p>
-                    <button className="boton-menu"
-                            onClick={() => {
-                            document.getElementById('menu').scrollIntoView({
-                                behavior: 'smooth'
-                            })
-                        }}
-                    >
-                        🍽️ VER NUESTRO MENÚ
-                    </button>
-                </div>
-
-                <div className="hero-pescado">
-                    <img
-                        src={copacabana}
-                        alt="Copacabana y el Lago Titicaca"
-                    />
-                </div>
-
-            </section>
-
+            
             <section className="platos" id="menu">
 
                 <p className="etiqueta">
@@ -110,38 +100,29 @@ function Inicio({ carrito, setCarrito, mostrarCarrito, abrirCarrito }) {
                 </h2>
 
                 <div className="productos">
+                    {cargandoProductos && <p>Cargando platos...</p>}
 
-                    <ProductoCard
-                        nombre="Trucha Frita"
-                        descripcion="Trucha fresca acompañada de arroz, papa y ensalada."
-                        precio={35}
-                        imagen={trucha}
-                        pedir={setProductoSeleccionado}
-                    />
+                    {errorProductos && <p>{errorProductos}</p>}
 
-                    <ProductoCard
-                        nombre="Pejerrey"
-                        descripcion="Pejerrey crujiente con guarnición y ensalada fresca."
-                        precio={30}
-                        imagen={pejerrey}
-                        pedir={setProductoSeleccionado}
-                    />
+                    {!cargandoProductos && !errorProductos && productos.map((producto) => (
 
-                    <ProductoCard
-                        nombre="Sábalo Frito"
-                        descripcion="Sábalo dorado y crujiente acompañado de papa y ensalada."
-                        precio={40}
-                        imagen={sabalo}
-                        pedir={setProductoSeleccionado}
-                    />
+                        <ProductoCard
+                            key={producto.id}
+                            id={producto.id}
+                            nombre={producto.nombre}
+                            descripcion={producto.descripcion}
+                            precio={Number(producto.precio)}
+                            imagen={
+                                producto.imagen
+                                    ? producto.imagen.startsWith('/uploads')
+                                        ? `http://localhost:3001${producto.imagen}`
+                                        : producto.imagen
+                                    : copacabana
+                            }
+                            pedir={setProductoSeleccionado}
+                        />
 
-                    <ProductoCard
-                        nombre="Trucha a la Plancha"
-                        descripcion="Trucha preparada a la plancha con guarnición fresca."
-                        precio={38}
-                        imagen={trucha}
-                        pedir={setProductoSeleccionado}
-                    />
+                    ))}
 
                 </div>
 
@@ -158,9 +139,9 @@ function Inicio({ carrito, setCarrito, mostrarCarrito, abrirCarrito }) {
             )}
 
             {mostrarCarrito && (
-            <Carrito
+               <Carrito
                 carrito={carrito}
-                setCarrito={setCarrito}
+                    setCarrito={setCarrito}
                 cerrarCarrito={() => abrirCarrito()}
                 continuarPedido={() => {
                 abrirCarrito()

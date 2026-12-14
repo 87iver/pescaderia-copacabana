@@ -1,4 +1,4 @@
-function ProductoCard({ nombre, descripcion, precio, imagen, pedir }) {
+function ProductoCard({ id, nombre, descripcion, precio, imagen, pedir }) {
     return (
         <div className="producto-card"
         onClick={() => pedir({
@@ -30,6 +30,7 @@ function ProductoCard({ nombre, descripcion, precio, imagen, pedir }) {
                         e.stopPropagation()
                     
                         pedir({
+                            id,
                             nombre,
                             descripcion,
                             precio,
